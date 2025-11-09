@@ -1,4 +1,4 @@
-import { apiRequest, restClient } from "./rest";
+import { apiRequest, restClient } from "./Rest";
 
 export const getHelloWorld = () => {
    return apiRequest(

@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { getHelloWorld } from "../../services/rest/todoServices";
+import { getHelloWorld } from "../../services/rest/TodoServices";
 import { useState } from "react";
 
 export default function Welcome() {
@@ -10,7 +10,7 @@ export default function Welcome() {
    const helloWorldButtonClicked = async () => {
       const response = await getHelloWorld();
       console.log(response);
-      setMessage(response);
+      setMessage(response.data);
    };
 
    return (

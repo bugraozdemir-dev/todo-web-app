@@ -3,7 +3,7 @@ import {
    addNewTodo,
    getTodoById,
    updateTodo,
-} from "../../services/rest/todoServices";
+} from "../../services/rest/TodoServices";
 import { useEffect, useState } from "react";
 import { useAuth } from "./security/AuthContext";
 import { Formik, Form, Field, ErrorMessage } from "formik";
@@ -31,7 +31,9 @@ const TodoDetail = () => {
    const getTodo = () => {
       getTodoById(username, todoId)
          .then((res) => {
-            setTodoDetail({ ...res });
+            console.log(res);
+
+            setTodoDetail({ ...res.data });
          })
          .catch((reason) => {
             console.log(reason);

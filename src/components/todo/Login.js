@@ -11,9 +11,9 @@ export default function Login() {
       error: false,
    });
 
-   const handleSubmit = () => {
+   const handleSubmit = async () => {
       const { username, password } = loginForm;
-      if (authContext.login(username, password)) {
+      if (await authContext.login(username, password)) {
          setLoginForm((prev) => {
             return { ...prev, error: false };
          });

@@ -6,7 +6,7 @@ export const restClient = axios.create({ baseURL: REST_END_POINT });
 export const apiRequest = async (requestFn, onFinally) => {
    try {
       const response = await requestFn();
-      return response.data;
+      return response;
    } catch (error) {
       if (axios.isAxiosError(error)) {
          console.error("Axios error:", error.response?.data || error.message);

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
    deleteTodoById,
    getTodosByUsername,
-} from "../../services/rest/todoServices";
+} from "../../services/rest/TodoServices";
 import { AiFillDelete } from "react-icons/ai";
 import { MdModeEditOutline } from "react-icons/md";
 import { useAuth } from "./security/AuthContext";
@@ -19,7 +19,10 @@ export default function ListTodos() {
       getTodosByUsername(username)
          .then((response) => {
             console.log(response);
-            setTodos(response);
+            setTodos(response.data);
+         })
+         .catch((e) => {
+            console.error(e);
          })
          .finally(() => {
             setLoading(false);
